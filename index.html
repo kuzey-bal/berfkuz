@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Seni Çok Seviyorum Berfin 💖</title>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: radial-gradient(circle at center, #100015, #000);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    h1 {
+      font-size: 3em;
+      color: #ff66cc;
+      text-shadow: 0 0 20px #ff33aa;
+      margin-bottom: 0.5em;
+      animation: fadeIn 3s ease-in-out;
+    }
+
+    .name {
+      position: relative;
+      display: flex;
+      gap: 0.15em;
+      font-size: 4em;
+      color: #ff66cc;
+      text-shadow: 0 0 20px #ff33aa;
+    }
+
+    .name span {
+      display: inline-block;
+      animation: glow 1.5s ease-in-out infinite alternate;
+    }
+
+    /* Her harf için farklı parlama zamanlaması */
+    .name span:nth-child(1) { animation-delay: 0s; }
+    .name span:nth-child(2) { animation-delay: 0.2s; }
+    .name span:nth-child(3) { animation-delay: 0.4s; }
+    .name span:nth-child(4) { animation-delay: 0.6s; }
+    .name span:nth-child(5) { animation-delay: 0.8s; }
+    .name span:nth-child(6) { animation-delay: 1s; }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff33aa; transform: scale(1); }
+      to { text-shadow: 0 0 40px #ff99ff, 0 0 60px #ff33aa; transform: scale(1.2); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff6699;
+      font-size: 20px;
+      animation: floatUp 4s linear forwards;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-150px) scale(0.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Seni Çok Seviyorum 💞</h1>
+  <div class="name">
+    <span>B</span>
+    <span>E</span>
+    <span>R</span>
+    <span>F</span>
+    <span>I</span>
+    <span>N</span>
+  </div>
+
+  <script>
+    // Kalpler oluşturma fonksiyonu
+    const body = document.body;
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '💖';
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.top = window.innerHeight - 50 + 'px';
+      heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+      body.appendChild(heart);
+      setTimeout(() => heart.remove(), 4000);
+    }
+
+    // Her 200 ms'de bir kalp çıkar
+    setInterval(createHeart, 200);
+  </script>
+</body>
+</html>
